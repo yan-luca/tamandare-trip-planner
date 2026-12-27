@@ -1094,6 +1094,120 @@ a {
   background: var(--danger-bg);
 }
 
+/* Day Navigator & Inline Day Editing */
+.day-navigator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.day-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+
+.day-nav-pill:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.day-nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.day-nav-dot.high { background: var(--success); }
+.day-nav-dot.med { background: var(--warning); }
+.day-nav-dot.low { background: var(--danger); }
+
+.day-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.day-add-bar select,
+.day-add-bar input {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.day-add-bar select {
+  flex: 1.4;
+  min-width: 210px;
+}
+
+.day-add-bar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.day-note-wrap {
+  margin-top: 12px;
+}
+
+.day-note-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.day-note-input::placeholder {
+  color: var(--muted);
+}
+
+/* Traveler Recommendations */
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  color: #8a5008;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.consensus-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  border-left: 3px solid var(--teal);
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.consensus-box strong {
+  color: var(--teal-dark);
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .hero-grid,

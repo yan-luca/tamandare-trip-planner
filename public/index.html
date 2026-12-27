@@ -54,13 +54,8 @@
               <input type="date" id="start-date" name="startDate" required />
             </div>
             <div class="config-field">
-              <label for="trip-days">Duração da viagem</label>
-              <select id="trip-days" name="days">
-                <option value="4">4 dias / 3 noites</option>
-                <option value="5" selected>5 dias / 4 noites</option>
-                <option value="6">6 dias / 5 noites</option>
-                <option value="7">7 dias / 6 noites</option>
-              </select>
+              <label for="trip-days">Duração (1 a 30 dias)</label>
+              <input type="number" id="trip-days" name="days" min="1" max="30" value="17" required />
             </div>
             <div class="config-field">
               <label for="travel-profile">Estilo</label>
@@ -158,14 +153,22 @@
             <p class="eyebrow">Roteiro Inteligente de Carro</p>
             <h2>Seu Roteiro Dia a Dia</h2>
             <p class="section-desc">
-              Organizado automaticamente para colocar os passeios que dependem de sol e mar calmo nos dias com maior pontuação climática. Você pode trocar passeios de dia ou pedir uma revisão ao Gemini.
+              Adicione passeios diretamente em cada dia, edite anotações e acompanhe recomendações de outros viajantes. Tudo fica salvo automaticamente no seu navegador.
             </p>
           </div>
-          <div class="header-actions">
-            <button id="ask-gemini-best-day-btn" class="btn btn-coral" type="button">
+          <div class="header-actions checklist-header-actions">
+            <span id="save-status-pill" class="source-pill">Salvo automaticamente</span>
+            <button id="reorganize-weather-btn" class="btn btn-outline btn-sm" type="button">
+              Reorganizar pelo Clima
+            </button>
+            <button id="ask-gemini-best-day-btn" class="btn btn-coral btn-sm" type="button">
               Avaliar Melhor Dia com Gemini
             </button>
           </div>
+        </div>
+
+        <div id="day-navigator" class="day-navigator" aria-label="Navegação rápida por dia">
+          <!-- Populated dynamically -->
         </div>
 
         <div id="itinerary-days" class="itinerary-list">
@@ -208,7 +211,7 @@
             <p class="eyebrow">Inteligência Artificial + Busca</p>
             <h2>Concierge Gemini</h2>
             <p class="concierge-intro">
-              Conectado ao modelo <strong>Gemini 2.5 Flash</strong> com busca integrada para avaliar detalhes da sua viagem, checar condições, horários de maré, restaurantes e rotas de carro.
+              Conectado ao modelo <strong>Gemini 3.5 Flash Lite</strong> com busca integrada para avaliar detalhes da sua viagem, checar condições, horários de maré, restaurantes e rotas de carro.
             </p>
 
             <div class="quick-prompts">

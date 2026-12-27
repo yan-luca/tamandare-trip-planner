@@ -87,7 +87,7 @@ function jsonResponse(data, status = 200) {
 
 async function handleWeather(urlObj) {
   const startDate = urlObj.searchParams.get('startDate') || new Date().toISOString().slice(0, 10);
-  const days = Math.min(10, Math.max(3, Number(urlObj.searchParams.get('days')) || 6));
+  const days = Math.min(30, Math.max(1, Number(urlObj.searchParams.get('days')) || 6));
 
   const results = {};
   let liveCount = 0;
@@ -103,7 +103,7 @@ async function handleWeather(urlObj) {
           'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,uv_index_max'
         );
         apiUrl.searchParams.set('timezone', 'America/Recife');
-        apiUrl.searchParams.set('forecast_days', '14');
+        apiUrl.searchParams.set('forecast_days', '16');
 
         const resp = await fetch(apiUrl.toString());
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -229,22 +229,35 @@ ${contextBlock}`
       : `${prompt}\n\nDados atuais do roteiro e clima:\n${contextBlock}`;
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const response = await fetch(endpoint, {
+    const model = 'gemini-3.5-flash-lite';
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const payload = {
+      system_instruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: 'user', parts: [{ text: userMessage }] }],
+      tools: [{ google_search: {} }],
+      generationConfig: {
+        temperature: 0.6,
+        maxOutputTokens: 2048
+      }
+    };
+
+    let response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemInstruction }] },
-        contents: [{ role: 'user', parts: [{ text: userMessage }] }],
-        tools: [{ google_search: {} }],
-        generationConfig: {
-          temperature: 0.6,
-          maxOutputTokens: 2048
-        }
-      })
+      body: JSON.stringify(payload)
     });
 
-    const data = await response.json();
+    let data = await response.json();
+    if (!response.ok && response.status === 400 && JSON.stringify(data).includes('google_search')) {
+      delete payload.tools;
+      response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      data = await response.json();
+    }
+
     if (!response.ok) {
       const msg = data?.error?.message || `Erro HTTP ${response.status} na API do Gemini.`;
       return jsonResponse({ error: msg }, response.status);
@@ -265,7 +278,7 @@ ${contextBlock}`
     return jsonResponse({
       text,
       sources,
-      model: 'gemini-2.5-flash'
+      model
     });
   } catch (err) {
     return jsonResponse({ error: `Falha ao conectar na API do Gemini: ${err.message}` }, 500);
@@ -279,7 +292,7 @@ export default {
     if (urlObj.pathname === '/api/status' && request.method === 'GET') {
       return jsonResponse({
         geminiConfigured: Boolean(env.GEMINI_API_KEY),
-        model: 'gemini-2.5-flash'
+        model: 'gemini-3.5-flash-lite'
       });
     }
 
