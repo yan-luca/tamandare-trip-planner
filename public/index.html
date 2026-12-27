@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roteiro Costa dos Corais — Tamandaré, Carneiros, Maragogi &amp; Porto de Galinhas</title>
+  <meta name="description" content="Planejador inteligente de viagem para Tamandaré saindo de Recife de carro alugado, com análise climática, escolha do melhor dia e integração com Gemini AI." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d4f5c'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-weight='bold' font-size='28' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CC</span>
+        <div>
+          <span class="brand-title">Costa dos Corais</span>
+          <span class="brand-sub">Recife (REC) → Tamandaré de carro</span>
+        </div>
+      </div>
+      <nav class="topbar-nav" aria-label="Navegação principal">
+        <a href="#clima-melhor-dia">Clima &amp; Melhor Dia</a>
+        <a href="#roteiro">Roteiro</a>
+        <a href="#lugares">Lugares &amp; Passeios</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#gemini-concierge">Concierge Gemini</a>
+        <button id="open-api-modal-btn" class="btn btn-outline btn-sm" type="button">
+          <span id="gemini-status-dot" class="status-dot"></span>
+          Configurar Gemini
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Editorial -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Planejamento Inteligente • Litoral Sul PE &amp; Norte AL</p>
+          <h1>Sua viagem para Tamandaré, planejada pelo sol, maré e estrada.</h1>
+          <p class="lead">
+            Desembarque no Recife, retire seu carro alugado e use inteligência climática para decidir exatamente
+            <strong>qual o melhor dia</strong> para as piscinas naturais de Maragogi, Praia dos Carneiros,
+            Porto de Galinhas e Ilha de Santo Aleixo.
+          </p>
+
+          <form id="trip-config-form" class="trip-config-card" aria-label="Configuração da viagem">
+            <div class="config-field">
+              <label for="start-date">Chegada em Recife (REC)</label>
+              <input type="date" id="start-date" name="startDate" required />
+            </div>
+            <div class="config-field">
+              <label for="trip-days">Duração da viagem</label>
+              <select id="trip-days" name="days">
+                <option value="4">4 dias / 3 noites</option>
+                <option value="5" selected>5 dias / 4 noites</option>
+                <option value="6">6 dias / 5 noites</option>
+                <option value="7">7 dias / 6 noites</option>
+              </select>
+            </div>
+            <div class="config-field">
+              <label for="travel-profile">Estilo</label>
+              <select id="travel-profile" name="profile">
+                <option value="equilibrado" selected>Equilibrado (Praias + Passeios)</option>
+                <option value="piscinas">Foco em Piscinas Naturais</option>
+                <option value="familia">Família &amp; Conforto</option>
+                <option value="aventura">Aventura &amp; Bate-voltas</option>
+              </select>
+            </div>
+            <div class="config-action">
+              <button id="recalculate-btn" type="submit" class="btn btn-primary">
+                Avaliar Clima &amp; Otimizar
+              </button>
+            </div>
+          </form>
+
+          <div class="route-strip">
+            <div class="route-stat">
+              <span class="stat-label">REC → Tamandaré</span>
+              <strong class="stat-value">105 km • ~1h50</strong>
+            </div>
+            <div class="route-stat">
+              <span class="stat-label">→ Carneiros</span>
+              <strong class="stat-value">8 km • 12 min</strong>
+            </div>
+            <div class="route-stat">
+              <span class="stat-label">→ Maragogi</span>
+              <strong class="stat-value">42 km • 50 min</strong>
+            </div>
+            <div class="route-stat">
+              <span class="stat-label">→ Porto de Galinhas</span>
+              <strong class="stat-value">52 km • 1h05</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-photo-main">
+            <img src="/images/tamandare-carneiros.jpg" alt="Capela de São Benedito na Praia dos Carneiros em Tamandaré com coqueiros e mar azul-turquesa" />
+            <figcaption>Praia dos Carneiros — a 12 min do centro de Tamandaré</figcaption>
+          </figure>
+          <div class="hero-photo-pair">
+            <figure class="hero-photo-sub">
+              <img src="/images/maragogi-piscinas.jpg" alt="Piscinas naturais de Maragogi com águas cristalinas e catamarãs" />
+              <figcaption>Galés de Maragogi (50 min)</figcaption>
+            </figure>
+            <figure class="hero-photo-sub">
+              <img src="/images/porto-galinhas.jpg" alt="Jangadas coloridas nas piscinas naturais de Porto de Galinhas" />
+              <figcaption>Porto de Galinhas (1h05)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inteligência Climática & Melhor Dia -->
+    <section id="clima-melhor-dia" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Motor de Decisão Climática</p>
+            <h2>Condições Climáticas &amp; Escolha do Melhor Dia</h2>
+          </div>
+          <div class="source-pill" id="weather-source-badge">Carregando previsão...</div>
+        </div>
+
+        <div id="best-day-highlights" class="highlights-grid" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="weather-controls">
+          <div class="hub-tabs" role="tablist" aria-label="Selecionar destino para previsão">
+            <button class="hub-tab active" data-hub="tamandare" type="button">Tamandaré &amp; Carneiros</button>
+            <button class="hub-tab" data-hub="maragogi" type="button">Maragogi (AL)</button>
+            <button class="hub-tab" data-hub="porto" type="button">Porto de Galinhas</button>
+            <button class="hub-tab" data-hub="recife" type="button">Recife (REC)</button>
+          </div>
+          <p class="tide-tip">
+            <strong>Regra de Ouro da Maré:</strong> Passeios às piscinas naturais (Maragogi, Porto de Galinhas e bancos de areia de Carneiros) exigem <strong>maré baixa (≤ 0.6m)</strong> pela manhã. Consulte sempre a tábua de marés do Porto de Suape / Maceió para as datas escolhidas.
+          </p>
+        </div>
+
+        <div id="weather-grid" class="weather-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Roteiro Dia a Dia -->
+    <section id="roteiro" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Roteiro Inteligente de Carro</p>
+            <h2>Seu Roteiro Dia a Dia</h2>
+            <p class="section-desc">
+              Organizado automaticamente para colocar os passeios que dependem de sol e mar calmo nos dias com maior pontuação climática. Você pode trocar passeios de dia ou pedir uma revisão ao Gemini.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button id="ask-gemini-best-day-btn" class="btn btn-coral" type="button">
+              Avaliar Melhor Dia com Gemini
+            </button>
+          </div>
+        </div>
+
+        <div id="itinerary-days" class="itinerary-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Lugares & Passeios -->
+    <section id="lugares" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Curadoria Regional</p>
+            <h2>Lugares &amp; Passeios em Tamandaré e Arredores</h2>
+            <p class="section-desc">
+              Filtre por tipo de passeio ou distância de carro a partir de Tamandaré e adicione ao seu roteiro.
+            </p>
+          </div>
+          <div class="filter-pills" id="category-filters">
+            <button class="filter-pill active" data-filter="all" type="button">Todos</button>
+            <button class="filter-pill" data-filter="tamandare" type="button">Tamandaré &amp; Carneiros</button>
+            <button class="filter-pill" data-filter="sul" type="button">Maragogi &amp; Sul</button>
+            <button class="filter-pill" data-filter="norte" type="button">Porto &amp; Norte</button>
+            <button class="filter-pill" data-filter="backup" type="button">Plano B / Chuva</button>
+          </div>
+        </div>
+
+        <div id="places-grid" class="places-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Gemini Concierge -->
+    <section id="gemini-concierge" class="section">
+      <div class="container">
+        <div class="concierge-shell">
+          <div class="concierge-sidebar">
+            <p class="eyebrow">Inteligência Artificial + Busca</p>
+            <h2>Concierge Gemini</h2>
+            <p class="concierge-intro">
+              Conectado ao modelo <strong>Gemini 2.5 Flash</strong> com busca integrada para avaliar detalhes da sua viagem, checar condições, horários de maré, restaurantes e rotas de carro.
+            </p>
+
+            <div class="quick-prompts">
+              <p class="quick-prompts-title">Perguntas rápidas:</p>
+              <button class="prompt-chip" type="button" data-prompt="Com base na previsão do tempo da minha viagem, qual o melhor dia para ir às Piscinas Naturais de Maragogi e qual o melhor dia para Praia dos Carneiros?">
+                Melhor dia para Maragogi e Carneiros
+              </button>
+              <button class="prompt-chip" type="button" data-prompt="Como funciona a tábua de marés para as datas da minha viagem e qual o melhor horário para pegar as piscinas naturais em Tamandaré, Maragogi e Porto de Galinhas?">
+                Tábua de marés e horários ideais
+              </button>
+              <button class="prompt-chip" type="button" data-prompt="Vou desembarcar em Recife e pegar carro alugado. Qual a melhor rota até Tamandaré, onde parar no caminho e quais cuidados ter na PE-060?">
+                Rota de carro Recife → Tamandaré
+              </button>
+              <button class="prompt-chip" type="button" data-prompt="Sugira restaurantes e barracas imperdíveis em Tamandaré, Carneiros (além dos mais caros) e Maragogi, com faixa de preço e estacionamento.">
+                Onde comer bem &amp; estacionar
+              </button>
+            </div>
+          </div>
+
+          <div class="concierge-main">
+            <div id="gemini-response-area" class="gemini-output" aria-live="polite">
+              <div class="gemini-placeholder">
+                <h3>Pronto para analisar sua viagem</h3>
+                <p>
+                  Clique em <strong>"Avaliar Melhor Dia com Gemini"</strong> ou escolha uma pergunta ao lado para receber uma análise personalizada com base nas datas, estilo e previsão do tempo carregada acima.
+                </p>
+              </div>
+            </div>
+
+            <form id="gemini-chat-form" class="gemini-form">
+              <label for="gemini-prompt-input" class="sr-only">Pergunte ao Gemini sobre sua viagem</label>
+              <input
+                id="gemini-prompt-input"
+                type="text"
+                placeholder="Ex: Vale a pena ir à Ilha de Santo Aleixo no dia 3 ou trocar por Cabo de Santo Agostinho?"
+                required
+              />
+              <button id="gemini-send-btn" class="btn btn-primary" type="submit">Analisar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist de Bagagem & Viagem -->
+    <section id="checklist" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Organização da Mala</p>
+            <h2>Checklist de Itens para Levar</h2>
+            <p class="section-desc">
+              Lista pensada para viagem de avião até Recife, retirada de carro alugado e passeios de piscinas naturais em Tamandaré, Carneiros e Maragogi. Salvo automaticamente no navegador.
+            </p>
+          </div>
+          <div class="header-actions checklist-header-actions">
+            <button id="checklist-gemini-btn" class="btn btn-coral btn-sm" type="button">
+              Sugerir Extras com Gemini
+            </button>
+            <button id="checklist-reset-btn" class="btn btn-outline btn-sm" type="button">
+              Resetar padrão
+            </button>
+          </div>
+        </div>
+
+        <div class="checklist-progress-card">
+          <div class="checklist-progress-top">
+            <strong id="checklist-progress-text">0 de 0 itens prontos</strong>
+            <span id="checklist-progress-pct" class="score-badge score-med">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="checklist-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="filter-pills" id="checklist-tabs" role="tablist" aria-label="Filtrar checklist por categoria">
+            <button class="filter-pill active" data-cat="all" type="button">Todos</button>
+            <button class="filter-pill" data-cat="docs" type="button">Documentos &amp; Carro</button>
+            <button class="filter-pill" data-cat="praia" type="button">Praia &amp; Piscinas</button>
+            <button class="filter-pill" data-cat="roupas" type="button">Roupas &amp; Calçados</button>
+            <button class="filter-pill" data-cat="saude" type="button">Farmácia &amp; Extras</button>
+            <button class="filter-pill" data-cat="pending" type="button">Somente Pendentes</button>
+          </div>
+
+          <form id="checklist-add-form" class="checklist-add-form">
+            <label for="checklist-new-item" class="sr-only">Novo item para levar</label>
+            <input id="checklist-new-item" type="text" placeholder="Adicionar item (ex: snorkel infantil)" required />
+            <select id="checklist-new-cat" aria-label="Categoria do novo item">
+              <option value="praia">Praia &amp; Piscinas</option>
+              <option value="docs">Documentos &amp; Carro</option>
+              <option value="roupas">Roupas &amp; Calçados</option>
+              <option value="saude">Farmácia &amp; Extras</option>
+            </select>
+            <button class="btn btn-primary btn-sm" type="submit">+ Adicionar</button>
+          </form>
+        </div>
+
+        <div id="checklist-grid" class="checklist-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Roteiro Costa dos Corais • Base em Tamandaré (PE) com carro alugado via Recife (REC).</p>
+      <p>Dados meteorológicos via Open-Meteo • Inteligência via Google Gemini API.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Configuração Gemini API Key -->
+  <dialog id="api-key-modal" class="modal">
+    <form method="dialog" class="modal-card" id="api-key-form">
+      <div class="modal-header">
+        <h3>Integração com API do Gemini</h3>
+        <button id="close-api-modal-btn" type="button" class="icon-btn" aria-label="Fechar">✕</button>
+      </div>
+      <p class="modal-desc" id="server-key-status-msg">
+        Verificando status do servidor...
+      </p>
+      <div class="modal-field">
+        <label for="gemini-api-key-input">Gemini API Key (opcional se já configurada no servidor)</label>
+        <input
+          id="gemini-api-key-input"
+          type="password"
+          placeholder="AIza..."
+          autocomplete="off"
+        />
+        <small>Salva apenas no navegador (localStorage) e enviada diretamente para a chamada do Gemini.</small>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="clear-api-key-btn" class="btn btn-outline">Limpar chave local</button>
+        <button type="submit" id="save-api-key-btn" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
